@@ -29,3 +29,9 @@ Tape at the start of each doubling: `11 01 W0 X0 W1 X1 ... X(j-1) Wj 01 11 A>` (
 - Last wall 1: the fuel left of the last one loses 4, the last fuel m becomes 2m+8, the wall between them (S) becomes 2 and the last wall becomes S-1. A fuel that reaches 0 disappears and its two walls join.
 - Tested: the model gives all 60 doublings of the real run (to visit 27,524,855 of F) and every line of 10 hand tapes for as long as it applies.
 - When one fuel is left (`wS m w1`) the model stops. The real machine then writes `10` blocks: `01 10^4 11 10^(2m+1) 11^(S+5) 01 11 A>` (seen on 7 hand tapes). The block cut of `fold2` no longer fits after that, so the next phase is not read yet.
+
+### Shifted cut, next phase and halt (30 Nov, later)
+
+- `fold2` now shifts its block cut by one cell when the jumps stop paying (head stays on the same cell). Checked: same tape at the 1,986th firing of F0 from either starting cut.
+- The `10` blocks seen after a stack is fully burnt are the same walls and fuels, one cell over. Hand tape `w2 8 w1` restarts as `w2 6 w2 4 w2 4 w2 4 w2 4 w2 4 w4 36 w2 248 w1`: same grammar, deeper stack.
+- Halt on hand tapes `11 01 11^2 01^a 11^2 01^m 11^k 01 11 A>` (a = 1..10, 12; m = 8..11; k = 1, 3; 3 million macro steps each): 28 of 88 halt. With k = 1 every a = 2, 6, 10 halts and no other a does: a fuel that leaves 2 when divided by 4 is burnt down to 2 and the machine halts. Not yet followed in the real run.
