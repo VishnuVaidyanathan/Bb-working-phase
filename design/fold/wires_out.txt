@@ -1,0 +1,14 @@
+base: doublings 36 END log10 steps 11.2
+digit 0 orig 1RB | same: [] | other but fast: [] | {'AWAY': 5, 'STUCK': 1, 'END': 7, 'WIDE': 8, 'HALT': 6}
+digit 1 orig 0LC | same: [] | other but fast: [('0LB', 13.8), ('0LD', 13.8), ('1LD', 13.5), ('1RB', 13.8), ('1RF', 13.8), ('1RG', 13.8)] | {'END': 17, 'HALT': 7, 'WIDE': 2, 'STUCK': 1}
+digit 2 orig 1LC | same: [] | other but fast: [] | {'END': 10, 'WIDE': 3, 'HALT': 5, 'STUCK': 1, 'AWAY': 8}
+digit 3 orig 1RA | same: [] | other but fast: [] | {'END': 12, 'WIDE': 9, 'AWAY': 3, 'HALT': 2, 'STUCK': 1}
+digit 4 orig 1RE | same: [] | other but fast: [('0RA', 13.3), ('0RG', 13.4)] | {'END': 11, 'AWAY': 6, 'WIDE': 6, 'STUCK': 1, 'HALT': 3}
+digit 5 orig 0LD | same: [] | other but fast: [] | {'END': 11, 'HALT': 8, 'WIDE': 5, 'AWAY': 2, 'STUCK': 1}
+digit 6 orig 0RB | same: [] | other but fast: [('0LE', 14.2), ('0LG', 13.8), ('0RA', 13.9), ('0RC', 13.8), ('0RD', 13.8), ('1LA', 14.2), ('1LC', 13.6), ('1RA', 13.8), ('1RC', 12.2), ('1RD', 13.8), ('1RF', 13.8)] | {'AWAY': 3, 'HALT': 9, 'END': 15}
+digit 7 orig 0LG | same: [] | other but fast: [] | {'END': 11, 'HALT': 9, 'WIDE': 7}
+digit 8 orig 1RF | same: [] | other but fast: [] | {'END': 12, 'AWAY': 7, 'HALT': 2, 'WIDE': 6}
+digit 9 orig 0RC | same: [] | other but fast: [('0LB', 13.8), ('0LD', 13.8), ('0LE', 13.6), ('0RA', 13.8), ('0RB', 12.2), ('1LG', 13.8), ('1RA', 13.8), ('1RB', 13.8), ('1RD', 13.8), ('1RE', 13.8)] | {'END': 18, 'HALT': 7, 'AWAY': 1, 'WIDE': 1}
+digit a orig 1LG | same: [] | other but fast: [('1RA', 11.4)] | {'END': 10, 'WIDE': 9, 'AWAY': 6, 'HALT': 2}
+digit c orig 0LC | same: [] | other but fast: [('1RF', 13.6)] | {'HALT': 11, 'END': 8, 'AWAY': 2, 'WIDE': 6}
+digit d orig 1RB | same: [] | other but fast: [] | {'END': 12, 'WIDE': 9, 'HALT': 6}

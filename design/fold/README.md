@@ -35,3 +35,11 @@ Tape at the start of each doubling: `11 01 W0 X0 W1 X1 ... X(j-1) Wj 01 11 A>` (
 - `fold2` now shifts its block cut by one cell when the jumps stop paying (head stays on the same cell). Checked: same tape at the 1,986th firing of F0 from either starting cut.
 - The `10` blocks seen after a stack is fully burnt are the same walls and fuels, one cell over. Hand tape `w2 8 w1` restarts as `w2 6 w2 4 w2 4 w2 4 w2 4 w2 4 w4 36 w2 248 w1`: same grammar, deeper stack.
 - Halt on hand tapes `11 01 11^2 01^a 11^2 01^m 11^k 01 11 A>` (a = 1..10, 12; m = 8..11; k = 1, 3; 3 million macro steps each): 28 of 88 halt. With k = 1 every a = 2, 6, 10 halts and no other a does: a fuel that leaves 2 when divided by 4 is burnt down to 2 and the machine halts. Not yet followed in the real run.
+
+### Wire test (1 Dec)
+
+`wires.py LIMIT` changes each of the 13 working wires of Pavel Kropitz's champion in all 27 ways (351 machines) and compares the first 36 doublings (`wires_out.txt`).
+
+- No changed machine gives the same grammar: no wire is free.
+- 31 changed machines still ran fast in the fold. In Shawn Ligocki's Quick_Sim (6 s each): 29 proved infinite, 1 plain level 1, and 1 at level 2: F0 = `1RA`, which is Pavel Kropitz's own third machine.
+- The "fast in the fold" column is a weak signal: plain bouncers also score high there.
