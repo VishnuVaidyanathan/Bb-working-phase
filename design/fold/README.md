@@ -19,3 +19,13 @@
 - `fold2.c TABLE OFFSET MACROSTEPS FROM TO` cuts the tape in blocks of 2 cells and jumps a drag over equal blocks. Offset 1 is the one that works here. Checked: tape at the 1,986th firing of F0 equals a plain run.
 - Tape at firings of F0 (observed, not proved): `11 01 11^4 01^a 11^2 01^b 11^2 01^m 11 01 11 A> 01^n`.
   m goes down by 1 while n goes up by 2; when m is used up, n has doubled and b has gone down by 4. a waits behind b.
+
+### Wall-and-fuel model (30 Nov)
+
+`model.py` holds the rules; `hand.py` starts the real machine from small hand tapes (6th argument of `fold2`) and compares.
+Tape at the start of each doubling: `11 01 W0 X0 W1 X1 ... X(j-1) Wj 01 11 A>` (W = run of `11` blocks, a wall; X = run of `01` blocks, a fuel).
+
+- Last wall 3 or more: last fuel loses 4, a new fuel of 8 is laid, last wall loses 2.
+- Last wall 1: the fuel left of the last one loses 4, the last fuel m becomes 2m+8, the wall between them (S) becomes 2 and the last wall becomes S-1. A fuel that reaches 0 disappears and its two walls join.
+- Tested: the model gives all 60 doublings of the real run (to visit 27,524,855 of F) and every line of 10 hand tapes for as long as it applies.
+- When one fuel is left (`wS m w1`) the model stops. The real machine then writes `10` blocks: `01 10^4 11 10^(2m+1) 11^(S+5) 01 11 A>` (seen on 7 hand tapes). The block cut of `fold2` no longer fits after that, so the next phase is not read yet.

@@ -1,4 +1,5 @@
 // fold2 TABLE OFFSET MACROSTEPS FROM TO : run a table on a tape cut in blocks of 2 cells, each drag over equal blocks taken as one jump.
+// Optional 6th argument: a starting tape left of the head (blocks like "11 01 11^2 01^8"), head in state A entering blank tape.
 // Prints the folded tape at each firing of F0 (digit a), for event numbers FROM..TO, and a summary.
 #include <stdio.h>
 #include <stdlib.h>
@@ -20,7 +21,8 @@ static void show(int st,int side){const char*nm[4]={"00","01","10","11"};
   printf(side?"<%c ":"%c> ",65+st);
   for(int i=nr-1;i>=0;i--){if(R[i].n==1)printf("%s ",nm[R[i].s]);else printf("%s^%ld ",nm[R[i].s],R[i].n);}puts("");}
 int main(int ac,char**av){t=av[1];int side=atoi(av[2]);long lim=atol(av[3]),from=atol(av[4]),to=atol(av[5]);
-  int st=0;long ms=0,ev=0;double steps=0;const char*res="END";
+  int st=0;long ms=0,ev=0;
+  if(ac>6){char*q=strtok(av[6]," ");while(q){int sy=(q[0]-'0')*2+(q[1]-'0');long c=q[2]=='^'?atol(q+3):1;push(L,&nl,sy,c);q=strtok(NULL," ");}side=0;}double steps=0;const char*res="END";
   while(ms<lim){Run*S=side?L:R;int*n=side?&nl:&nr;int s=0;long c=1;int blank=0;
     if(*n){s=S[*n-1].s;c=S[*n-1].n;}else blank=1;
     Tr*x=tr(st,side,s);if(x->halt){res=x->halt==1?"HALT":"STUCK";break;}
