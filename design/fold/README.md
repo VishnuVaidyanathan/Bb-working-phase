@@ -43,3 +43,11 @@ Tape at the start of each doubling: `11 01 W0 X0 W1 X1 ... X(j-1) Wj 01 11 A>` (
 - No changed machine gives the same grammar: no wire is free.
 - 31 changed machines still ran fast in the fold. In Shawn Ligocki's Quick_Sim (6 s each): 29 proved infinite, 1 plain level 1, and 1 at level 2: F0 = `1RA`, which is Pavel Kropitz's own third machine.
 - The "fast in the fold" column is a weak signal: plain bouncers also score high there.
+
+### Search by fold (1 Dec)
+
+- `fold3.c LIMIT MARGIN < tables`: batch fold. Keeps a table when it is still running and its drags really jump.
+- Pilot (`c15/pilot20_*`): 130,144 tables grown from the first 20 digits of Pavel Kropitz's champion; 404 kept; Quick_Sim (4 s): 380 infinite, 22 no verdict, 2 at level 2 = the champion and its mirror image.
+- `run_c15.sh`: the same on the 68.8 million tables grown from the first 15 digits, split by the 16th digit (`c15/<digit>.keep`, `.sum`).
+- A first idea, "three big blocks side by side", was dropped: it does not tell the champion from Jeff Ketchersid's machine.
+- Limit: blocks of 2 cells only.

@@ -2,6 +2,7 @@
 // Optional 6th argument: a starting tape left of the head (blocks like "11 01 11^2 01^8"), head in state A entering blank tape.
 // When the jumps stop paying, the block cut is shifted by one cell (the head stays on the same cell).
 // FROM = -N prints only the first N tapes where the head is in state A at the right end (start of a doubling).
+// The summary ends with big = the most runs of 100+ equal blocks seen side by side.
 // Prints the folded tape at each firing of F0 (digit a), for event numbers FROM..TO, and a summary.
 #include <stdio.h>
 #include <stdlib.h>
@@ -40,8 +41,10 @@ static int recut(int side){int tl=0,tr2=0;int carry=0;
   while(nr&&R[0].s==0){memmove(R,R+1,(nr-1)*sizeof(Run));nr--;}
   int blk=x*2+a0;
   if(side==0){push(L,&nl,blk,1);return 1;}else{push(R,&nr,blk,1);return 0;}}
+static int nbig(void){int c=0;for(int i=0;i<nl;i++)if(L[i].n>=100)c++;for(int i=0;i<nr;i++)if(R[i].n>=100)c++;return c;}
+#define BIG {int b_=nbig();if(b_>big)big=b_;}
 int main(int ac,char**av){t=av[1];int side=atoi(av[2]);long lim=atol(av[3]),from=atol(av[4]),to=atol(av[5]);
-  int st=0;long ms=0,ev=0,cuts=0,shown=0;double lastst=0;
+  int st=0;long ms=0,ev=0,cuts=0,shown=0;int big=0;double lastst=0;
   if(ac>6){char*q=strtok(av[6]," ");while(q){int sy=(q[0]-'0')*2+(q[1]-'0');long c=q[2]=='^'?atol(q+3):1;push(L,&nl,sy,c);q=strtok(NULL," ");}side=0;}double steps=0;const char*res="END";
   while(ms<lim){Run*S=side?L:R;int*n=side?&nl:&nr;int s=0;long c=1;int blank=0;
     if(*n){s=S[*n-1].s;c=S[*n-1].n;}else blank=1;
@@ -52,7 +55,8 @@ int main(int ac,char**av){t=av[1];int side=atoi(av[2]);long lim=atol(av[3]),from
       if(!blank){if(--S[*n-1].n==0)(*n)--;}
       if(x->dir)push(L,&nl,x->sym,1);else push(R,&nr,x->sym,1);steps+=x->steps;side=!x->dir;st=x->st;}
     ms++;
-    if(ms%50000==0){if(steps-lastst<20.0*50000){side=recut(side);cuts++;}lastst=steps;}
+    if(ms%50000==0){BIG;if(steps-lastst<20.0*50000){side=recut(side);cuts++;}lastst=steps;}
     if(x->ev){ev++;if(from<0){if(st==0&&side==0&&nr==0&&shown<-from){shown++;printf("%ld: ",ev);show(st,side);}}else if(ev>=from&&ev<=to){printf("%ld: ",ev);show(st,side);}}
     if(nl>M-4||nr>M-4){res="WIDE";break;}}
-  printf("%s macro steps %ld events %ld log10 steps %.1f runs %d recuts %ld\n",res,ms,ev,log10(steps+1),nl+nr,cuts);}
+  BIG;
+  printf("%s macro steps %ld events %ld log10 steps %.1f runs %d recuts %ld big %d\n",res,ms,ev,log10(steps+1),nl+nr,cuts,big);}
