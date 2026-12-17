@@ -73,3 +73,16 @@ Real boot list `5 4 4 4 4 4 2` with two layers compressed: passes 2^632 and reac
 N1 = D^[a 192-digit number](5), then N3 = D^[4*N2+14](5) and so on, to the next wall:
 a countdown of size 4*N1 that drops by 1 per reset. That is layer 3 (not yet compressed).
 Run: `python3 blk2.py "_ 5 _ 4 _ 4 _ 4 _ 4 _ 4 _ 2 T" 60 2`
+
+## Corners (17 Dec 2026): what writes the algebra
+Fillers (drags), removed before reading: L = `4 7 5 2 5 3 3 2` (carries one `10` two pairs to the left through the left pile:
+`01 01 10` -> `10 01 01`, proved by hand from the table), s = `4 7`, R = `a d`, J = `b 6 9` (`101` -> `110`, three cells right).
+Corners:
+* the fork after `c 0`: `3 3 3 2` = B finds a 1, one pair is taken from c1 (drain);  `2` = B finds 0, c1 is empty (pour or deeper).
+* `4 6 9` = the bounce at the left end. Never the halt.
+* J groups on the way right = walls crossed = how deep into the list this round goes.
+  Counted on 2,400 rounds: take/0 walls 2,336; empty/1 wall 28; take/1 wall 28; empty/2 walls 5; take/2 walls 3.
+* the halt `b 6 8` is a J that finds `1 0 0`: the last 1 of the tape.
+* `5 2 5 3 3 3 3 2` = crossing the unit X on the left stack; `c 1` = only in the boot and in tail firings.
+Use for compression: layer k = the rounds that cross at most k walls, between two rounds that cross more.
+`corners2.py N "tokens"...` lists the distinct corner words.
