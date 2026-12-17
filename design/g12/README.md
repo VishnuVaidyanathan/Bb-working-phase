@@ -96,3 +96,14 @@ Real boot list with three layers (`python3 blk2.py "_ 5 _ 4 _ 4 _ 4 _ 4 _ 4 _ 2 
 * the whole first list is used up and the tail is touched for the first time: the list becomes
   `5 4 4 4 4 X ...` with the tail in its second form;
 * the next wall is a countdown one place further right that drops by 1 per layer-3 block (layer 4).
+
+## Layer k as one rule (18 Dec 2026)
+`Meta` in `blk2.py`: at a drain start with c1 = 5, if the same tape shape is seen three times with exactly one
+count going down by 1, everything to its right unchanged, and the counts to its left all huge with the same
+parity, then that count is set to 1 and the huge counts to its left are replaced by new named numbers
+"part i of BLOCKn^[k](...)".  This is an extrapolation, not a proof.
+Check so far: on four hand tapes its snapshots agree in shape with the three-layer run up to the point
+where the three-layer run can no longer follow; only one of the jumps checked had a small k.
+With it the real boot list reaches the first tail firing (ten fresh 4s, tail goes from j = 2 to j = 1)
+and keeps climbing; layers at positions 11 to 27 fire.
+`long.py LOG SECONDS` runs it and logs every change of the tail; log in `runs/boot_all_layers.log`.

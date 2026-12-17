@@ -1,0 +1,24 @@
+TAIL | t=0s macro=0 events=1 meta=0 atoms=0 | _ 5 _ 4 _ 4 _ 4 _ 4 _ 4 _ 2 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=0 events=2 meta=0 atoms=0 | _ 5 _ B _ 152 _ 4 _ 1 _ 4 _ 2 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=0 events=3 meta=0 atoms=0 | _ B _ B 00^2 4 _ 1 _ 4 _ 2 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=195 events=4 meta=0 atoms=0 | _ B _ B 11 01 4 _ 1 _ 4 _ 2 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=548 events=5 meta=0 atoms=0 | _ 5 _ B _ B _ 4 00^2 4 _ 2 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=548 events=6 meta=0 atoms=1 | _ B _ B 00^2 4 00^2 4 _ 2 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=743 events=7 meta=0 atoms=1 | _ B _ B 11 01 4 00^2 4 _ 2 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=1096 events=8 meta=0 atoms=1 | _ 5 _ B _ B _ 3 11 01 4 _ 2 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=1096 events=9 meta=0 atoms=2 | _ B _ B 00^2 3 11 01 4 _ 2 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=1291 events=10 meta=0 atoms=2 | _ B _ B 11 01 3 11 01 4 _ 2 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=1833 events=11 meta=0 atoms=2 | _ 5 _ 4 _ B _ B _ 2 _ 4 _ 1 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=1833 events=12 meta=0 atoms=3 | _ 5 _ B _ 2 _ B _ 1 _ 4 _ 1 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=2411 events=15 meta=0 atoms=3 | _ 5 _ 154 _ B _ B 00^2 4 _ 1 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=2989 events=18 meta=0 atoms=4 | _ 5 _ B _ 152 _ B 11 01 4 _ 1 00^2 1 11 01^2 2 11 01
+TAIL | t=0s macro=3793 events=21 meta=0 atoms=4 | _ 5 _ 4 _ B _ B _ B _ 4 00^3 1 11 01^2 2 11 01
+TAIL | t=0s macro=3793 events=22 meta=0 atoms=6 | _ 5 _ B _ B _ B _ 1 _ 4 00^3 1 11 01^2 2 11 01
+TAIL | t=0s macro=4371 events=25 meta=0 atoms=7 | _ 5 _ B _ B _ B 00^2 4 00^3 1 11 01^2 2 11 01
+TAIL | t=0s macro=4949 events=28 meta=0 atoms=8 | _ 5 _ B _ B _ B 11 01 4 00^3 1 11 01^2 2 11 01
+TAIL | t=0s macro=5753 events=31 meta=0 atoms=9 | _ 5 _ 4 _ B _ B _ B _ 3 11 01 _ 1 11 01^2 2 11 01
+TAIL | t=0s macro=5753 events=32 meta=0 atoms=11 | _ 5 _ B _ B _ B _ 1 _ 3 11 01 _ 1 11 01^2 2 11 01
+TAIL | t=0s macro=6331 events=35 meta=0 atoms=12 | _ 5 _ B _ B _ B 00^2 3 11 01 _ 1 11 01^2 2 11 01
+TAIL | t=0s macro=6909 events=38 meta=0 atoms=13 | _ 5 _ B _ B _ B 11 01 3 11 01 _ 1 11 01^2 2 11 01
+TAIL | t=0s macro=8583 events=41 meta=0 atoms=14 | _ 5 _ 4 _ 4 _ 4 _ 4 _ B _ B _ B 00^2 01^2 _ 01^2 2 11 01^2 2
+TAIL | t=0s macro=22710 events=112 meta=1 atoms=47 | _ 5 _ 4 _ 4 _ B _ B _ B _ B _ B 11 01^3 _ 01^2 2 11 01^2 2

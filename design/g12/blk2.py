@@ -88,13 +88,58 @@ class Loops:
                         if x!=0: r[1]=r[1]+k*x
                     m.steps=None; self.jumps+=1; self.seen.clear(); return True
         self.seen[sig]=(cnt,d); return False
+SMALL=10**6
+def par(n):
+    if big(n):
+        if any(v%2 for v in n.a.values()): return '?'
+        return 'e' if n.c%2==0 else 'o'
+    return 'e' if n%2==0 else 'o'
+def shape(m):
+    "tape shape at a drain start: small counts exact, huge counts as B with parity"
+    out=[]
+    for b,n in m.R[::-1]:
+        if b=='10' and (big(n) or n>SMALL): out.append((b,'B'+par(n)))
+        else: out.append((b,n))
+    return out
+class Meta:
+    "layer k in general: same shape three times, one count going down by 1, everything to its right unchanged"
+    def __init__(self): self.h={}; self.jumps=[]; self.fn={}
+    def check(self,m):
+        if not (is_base(m) and m.L[2][1]==2): return False
+        R=m.R[::-1]
+        if len(R)<4 or R[1][0]!='10' or R[1][1]!=5: return False
+        sh=shape(m); hit=None
+        for j in range(3,len(R)):
+            if R[j][0]!='10': continue
+            v=R[j][1]
+            key=(j,tuple(sh[:j]),tuple((b,str(n)) for b,n in R[j+1:]))
+            old=self.h.get(key)
+            streak=0
+            if old is not None and old[0]-v==1: streak=old[1]+1
+            self.h[key]=(v,streak)
+            if streak>=2 and hit is None and v>=3 and any(isinstance(x[1],str) for x in sh[:j]): hit=(j,key)
+        if hit is None: return False
+        j,key=hit; v=R[j][1]; k=v-1
+        fid=self.fn.setdefault((j,tuple(sh[:j])),len(self.fn)+1)
+        args=[str(R[i][1]) for i in range(j) if isinstance(sh[i][1],str)]
+        for i in range(j):
+            if isinstance(sh[i][1],str):
+                p=sh[i][1][1]
+                A=atom('part %d of BLOCK%d^[%s](%s)'%(i,fid,k,', '.join(args)))
+                R[i][1]=2*A+(1 if p=='o' else 0) if p!='?' else A
+        R[j][1]=1
+        m.R=R[::-1]; m.steps=None
+        for kk in [kk for kk in self.h if kk[0]<=j]: del self.h[kk]
+        self.jumps.append((fid,j,str(k)))
+        return True
 def run(tokens,nev,layers=2,maxmac=2000000,only_base2=True,quiet=False):
-    m=from_tokens(tokens); out=[]; ev=0; lp=Loops()
+    m=from_tokens(tokens); out=[]; ev=0; lp=Loops(); mt=Meta(); run.meta=mt
     def rec():
         if not only_base2 or (is_base(m) and m.L[2][1]==2): out.append(m.show())
     rec()
     while len(out)<nev and m.macros<maxmac:
         if m.at_event():
+            if layers>=4 and mt.check(m): rec(); continue
             if layers>=3 and layer3(m): rec(); continue
             if layers>=2 and layer2(m): rec(); continue
             if layers>=1 and layer1(m): continue
