@@ -6,7 +6,7 @@ LIMIT_BITS=4000
 def Dq(c,q):
     "D applied q times to c, D(x)=2x+5:  2^q (c+5) - 5"
     if not big(c) and not big(q) and q<=LIMIT_BITS: return (c+5)*2**q-5
-    return atom('D^[%s](%s)'%(q,c))
+    return 2*atom('half of (D^[%s](%s) + 5)'%(q,c))-5
 def is_base(m):  # left side is 1 00 (10)^a
     L=m.L
     return len(L)==3 and L[0]==['01',1] and L[1]==['00',1] and L[2][0]=='10'
@@ -33,6 +33,26 @@ def layer2(m):
     R[-2][1]=Dq(c1,q)
     w=R[-7]; del R[-6]; del R[-5]      # remove q and its wall
     w[1]+=1                             # p 00 q 00^k -> p 00^(k+1)
+    m.steps=None
+    return True
+def E(p,q):
+    "one reset: (p,q) -> (2*D^(q+1)(5)+4, p-2) = (40*2^q-6, p-2)"
+    return 2*Dq(5,q+1)+4, p-2
+def layer3(m):
+    "reset repeated: 2 | 5, p, q, u, v, rest -> 2 | 5, E^(v-1)(p,q), u, 1, rest   (q>=1, v>=2)"
+    R=m.R
+    if not is_base(m) or m.L[2][1]!=2 or len(R)<11: return False
+    pat=[R[-i][0] for i in range(1,12)]
+    if pat!=['00','10','00','10','00','10','00','10','00','10','00']: return False
+    if any(R[-i][1]!=1 for i in (1,3,5,7,9)): return False
+    c1,p,q,u,v=R[-2][1],R[-4][1],R[-6][1],R[-8][1],R[-10][1]
+    if c1!=5 or not v>=2 or not p>=4 or not q>=1: return False
+    k=v-1
+    if not big(k) and k<=50:
+        for _ in range(k): p,q=E(p,q)
+    else:
+        P=2*atom('half of (first of E^[%s](%s, %s) + 6)'%(k,p,q))-6; Q=2*atom('half of (second of E^[%s](%s, %s) + 8)'%(k,p,q))-8; p,q=P,Q
+    R[-4][1]=p; R[-6][1]=q; R[-10][1]=1
     m.steps=None
     return True
 class Loops:
@@ -75,6 +95,7 @@ def run(tokens,nev,layers=2,maxmac=2000000,only_base2=True,quiet=False):
     rec()
     while len(out)<nev and m.macros<maxmac:
         if m.at_event():
+            if layers>=3 and layer3(m): rec(); continue
             if layers>=2 and layer2(m): rec(); continue
             if layers>=1 and layer1(m): continue
         m.step()

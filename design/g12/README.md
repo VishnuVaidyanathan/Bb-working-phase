@@ -86,3 +86,13 @@ Corners:
 * `5 2 5 3 3 3 3 2` = crossing the unit X on the left stack; `c 1` = only in the boot and in tail firings.
 Use for compression: layer k = the rounds that cross at most k walls, between two rounds that cross more.
 `corners2.py N "tokens"...` lists the distinct corner words.
+
+## Layer 3 compressed (18 Dec 2026)
+* layer 3, the reset repeated: `5, p, q, u, v` -> `5, E^(v-1)(p, q), u, 1`, with E(p, q) = (2*D^(q+1)(5)+4, p-2).
+  Test: 60 hand tapes, 339 snapshots found in the layer-2 run, 0 bad (small v only; for huge v it is an extrapolation).
+* unwritable numbers now carry their parity (D^q(c) is odd, first of E is even), so loops that shrink by 2 can be jumped.
+Real boot list with three layers (`python3 blk2.py "_ 5 _ 4 _ 4 _ 4 _ 4 _ 4 _ 2 T" 90 3`), 17,767 macro steps:
+* first layer-3 jump: E repeated 8*N1 - 11 times, N1 = half of (D^K(5)+5), K a 192-digit number;
+* the whole first list is used up and the tail is touched for the first time: the list becomes
+  `5 4 4 4 4 X ...` with the tail in its second form;
+* the next wall is a countdown one place further right that drops by 1 per layer-3 block (layer 4).
