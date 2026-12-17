@@ -1,0 +1,88 @@
+# Block simulator + layer shortcuts.  LAYERS = how many layers are compressed (0 = none).
+import sys
+from blk import M,from_tokens,push,INF
+from lin import Lin,atom,big,ATOMS
+LIMIT_BITS=4000
+def Dq(c,q):
+    "D applied q times to c, D(x)=2x+5:  2^q (c+5) - 5"
+    if not big(c) and not big(q) and q<=LIMIT_BITS: return (c+5)*2**q-5
+    return atom('D^[%s](%s)'%(q,c))
+def is_base(m):  # left side is 1 00 (10)^a
+    L=m.L
+    return len(L)==3 and L[0]==['01',1] and L[1]==['00',1] and L[2][0]=='10'
+def layer1(m):
+    "drain: a | n, rest  ->  a+2n | 0, rest"
+    R=m.R
+    if not is_base(m) or len(R)<3: return False
+    if R[-1]!=['00',1] or R[-2][0]!='10' or R[-3][0]!='00': return False
+    n=R[-2][1]; a=m.L[2][1]
+    m.L[2][1]=a+2*n
+    R.pop(); R.pop(); R[-1][1]+=1
+    if m.steps is not None and not big(n) and not big(a): m.steps+=n*(6*a+18)+6*n*(n-1)
+    else: m.steps=None
+    return True
+def layer2(m):
+    "pour repeated: 2 | c1, p, q, rest -> 2 | D^q(c1), p, 0, rest   (q>=1, p>=2)"
+    R=m.R
+    if not is_base(m) or m.L[2][1]!=2 or len(R)<7: return False
+    pat=[R[-i][0] for i in range(1,8)]
+    if pat!=['00','10','00','10','00','10','00']: return False
+    if R[-1][1]!=1 or R[-3][1]!=1 or R[-5][1]!=1: return False
+    c1,p,q=R[-2][1],R[-4][1],R[-6][1]
+    if not p>=2: return False
+    R[-2][1]=Dq(c1,q)
+    w=R[-7]; del R[-6]; del R[-5]      # remove q and its wall
+    w[1]+=1                             # p 00 q 00^k -> p 00^(k+1)
+    m.steps=None
+    return True
+class Loops:
+    "generic linear loop jump: same state/direction/tape shape seen three times with the same change in the counts"
+    def __init__(self): self.seen={}; self.jumps=0
+    def check(self,m):
+        sig=(m.s,m.d,tuple(b for b,_ in m.L),tuple(b for b,_ in m.R))
+        cnt=[n for _,n in m.L]+[n for _,n in m.R]
+        old=self.seen.get(sig)
+        if old is None:
+            if len(self.seen)>4000: self.seen.clear()
+            self.seen[sig]=(cnt,None); return False
+        pc,pd=old
+        d=[x-y for x,y in zip(cnt,pc)]
+        if pd is not None and d==pd and any((not isinstance(x,int)) or x!=0 for x in d):
+            neg=[(c,x) for c,x in zip(cnt,d) if isinstance(x,int) and x<0]
+            if neg and all(isinstance(x,int) for x in d):
+                ks=[]
+                for c,x in neg:
+                    if big(c):
+                        if all(v%(-x)==0 for v in c.a.values()): ks.append(Lin.mk({kk:v//(-x) for kk,v in c.a.items()},(c.c-6)//(-x)))
+                        else: ks=[]; break
+                    else: ks.append((c-6)//(-x))
+                if ks:
+                    k=ks[0]
+                    for z in ks[1:]:
+                        if z<k: k=z
+                else:
+                    k=None   # every shrinking count is beyond writing: cannot jump by a plain number
+                if k is not None and k>=2:
+                    runs=m.L+m.R
+                    for r,x in zip(runs,d):
+                        if x!=0: r[1]=r[1]+k*x
+                    m.steps=None; self.jumps+=1; self.seen.clear(); return True
+        self.seen[sig]=(cnt,d); return False
+def run(tokens,nev,layers=2,maxmac=2000000,only_base2=True,quiet=False):
+    m=from_tokens(tokens); out=[]; ev=0; lp=Loops()
+    def rec():
+        if not only_base2 or (is_base(m) and m.L[2][1]==2): out.append(m.show())
+    rec()
+    while len(out)<nev and m.macros<maxmac:
+        if m.at_event():
+            if layers>=2 and layer2(m): rec(); continue
+            if layers>=1 and layer1(m): continue
+        m.step()
+        if m.halt: out.append('HALT ones %s'%m.ones()); break
+        if layers>=1: lp.check(m)
+        if m.at_event(): rec()
+    return out,m
+if __name__=='__main__':
+    out,m=run(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]) if len(sys.argv)>3 else 2)
+    for o in out: print(o[:int(sys.argv[4]) if len(sys.argv)>4 else 400])
+    for k,v in ATOMS.items(): print('  ',k,'=',v)

@@ -55,3 +55,21 @@ T_j = `10 (110 10)^j 110 1`; plug Q = `0101 000`.
 After j = 0 the run of walls in front of T_0 behaves like one more counter, and the list is rebuilt again and again
 (see the three small runs of 17 Dec: `_ 5 _ 4 _ 2 _ _ _ _ r0101101` and two more). Not yet read into rules.
 The halt (`b 6 8`, F on `1 0 0`) has not been reached on any tape of the natural shape.
+
+## Layer-by-layer compression (17 Dec 2026)
+Method (Vishnu): compress one layer, call it a function, run again, find the next layer.
+* `blk.py`  : exact simulator of the real table on blocks of 2 cells; a sweep over a run of equal blocks is one jump
+  (layer 0). Checked against the plain run: same tapes and same step counts.
+* `blk2.py` : adds
+  - layer 1, the drain: `a | n` -> `a+2n | 0`;
+  - layer 2, the pour repeated: `c1, p, q` -> `D^q(c1), p, 0`, D(x) = 2x+5;
+  - a general loop jump (same state and tape shape three times with the same change in the counts).
+  Test: 80 random hand tapes, 608 compressed snapshots all found in the exact run, 0 bad.
+* `lin.py`  : numbers too big to write are kept as named atoms (N1, N2, ...) with their definitions.
+  Caveat: comparing two different atoms assumes the newer is the bigger, which is not always true
+  (N2 < N1 in the real run). So far comparisons are only against small numbers.
+
+Real boot list `5 4 4 4 4 4 2` with two layers compressed: passes 2^632 and reaches
+N1 = D^[a 192-digit number](5), then N3 = D^[4*N2+14](5) and so on, to the next wall:
+a countdown of size 4*N1 that drops by 1 per reset. That is layer 3 (not yet compressed).
+Run: `python3 blk2.py "_ 5 _ 4 _ 4 _ 4 _ 4 _ 4 _ 2 T" 60 2`
