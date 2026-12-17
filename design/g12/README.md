@@ -38,3 +38,20 @@ When the last countdown of the list is used up, the tail acts in two stages:
      (tried j = 3, 2, 1: same shape);
    * j = 0: all of X is used: the new list has X - 2 fresh 4s (tried X = 20, 24, 28, 36: 18, 22, 26, 34 fours).
 So at j = 0 the length of the list is set by a number. Not yet read: what follows the j = 0 list, and the halt.
+
+## Round level (every G0 firing), 17 Dec 2026, observed
+`rounds.py "tokens" N` prints both sides. Left side is a stack: `1 00` then runs of `10` and the unit X = `111011`, with `00` walls.
+* drain: `a | n, rest` -> `a+2 | n-1, rest`
+* pour (three rounds): `a | 0, p, q, rest` -> `a+1 X _ 2 | q, rest` -> `X _ a | 5, q-1, rest` -> `2 | 2a-1, p, q-1, rest`.
+  With a = 2 + 2*c1 this is c1 -> 2*c1 + 5 = D(c1).
+* clearing one mark takes five rounds; numbers are carried to the left stack and back.
+
+## Tail, more exactly (observed)
+T_j = `10 (110 10)^j 110 1`; plug Q = `0101 000`.
+* first touch: `(c1, 3, M | 00 T_j)` -> `(5, 4, 4, X | 00 00 Q T_j)`, X = 2*c1 + 6
+* tick on X: `(X | 00 00 Q T_j)` -> `(X-1, M Q T_j)`
+* fire, j >= 1: `(c1, p-1, M, X-1, M Q T_j)` -> `(5, 4^8, 2*c1+4, p-2, X-6, 2 | 00 00 00 T_(j-1))`
+* fire, j = 0: -> `(5, 4^(X-2), 2*c1+4, p | 00^4 0 T_0)`; T_0 is still there.
+After j = 0 the run of walls in front of T_0 behaves like one more counter, and the list is rebuilt again and again
+(see the three small runs of 17 Dec: `_ 5 _ 4 _ 2 _ _ _ _ r0101101` and two more). Not yet read into rules.
+The halt (`b 6 8`, F on `1 0 0`) has not been reached on any tape of the natural shape.
