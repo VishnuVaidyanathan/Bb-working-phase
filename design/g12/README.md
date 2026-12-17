@@ -107,3 +107,11 @@ where the three-layer run can no longer follow; only one of the jumps checked ha
 With it the real boot list reaches the first tail firing (ten fresh 4s, tail goes from j = 2 to j = 1)
 and keeps climbing; layers at positions 11 to 27 fire.
 `long.py LOG SECONDS` runs it and logs every change of the tail; log in `runs/boot_all_layers.log`.
+
+## Long run with all layers, 18 Dec 2026 (stopped by hand after 19 minutes; it had stalled)
+`runs/boot_all_layers.log` (lines cut to 600 characters).  Model run: layers above 3 are extrapolated.
+* event 163: first tail firing: ten fresh 4s, the list ends `... B _ 2` and then the tail.
+* that last `2` then goes 2 -> 1 -> 0 -> mark, about 7 million simulator jumps each.
+* after the mark, the machine starts writing groups `(10)^5 11 01` one after another: 15, 29, 50 of them and still growing.
+  The simulator keeps each group as separate runs, so it slows down and never finishes.
+Next thing to compress: a run of equal groups (a counted repeat of `5 M`), so that this writing phase is one jump.
