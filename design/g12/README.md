@@ -28,3 +28,13 @@ a number 1 in front of M, and the end of the list (the tail `00 00 10 1101 01 10
 * the tail rule (what happens when the last countdown is used up)
 * the case "1 M"
 * the halt, and the size of the final number
+
+## The tail (observed on small hand tapes of the natural shape, 17 Dec 2026)
+In 3-cell reading the tail is `10 (110 10)^j 110 1`; the boot leaves j = 2.
+When the last countdown of the list is used up, the tail acts in two stages:
+1. first touch: `(c1, 3, M | tail)` -> `(5, 4, 4, X | tail*)` with X = 2*c1 + 6;
+2. when the countdown under X is used up, X-1 is turned into fresh 4s:
+   * j >= 1: five units of X are used, eight 4s are written, `X-6, 2` is left at the end, and j goes down by 1
+     (tried j = 3, 2, 1: same shape);
+   * j = 0: all of X is used: the new list has X - 2 fresh 4s (tried X = 20, 24, 28, 36: 18, 22, 26, 34 fours).
+So at j = 0 the length of the list is set by a number. Not yet read: what follows the j = 0 list, and the halt.
