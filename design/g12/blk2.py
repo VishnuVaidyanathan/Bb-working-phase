@@ -1,7 +1,7 @@
 # Block simulator + layer shortcuts.  LAYERS = how many layers are compressed (0 = none).
 import sys
 from blk import M,from_tokens,push,INF
-from lin import Lin,atom,big,ATOMS
+from lin import Lin,atom,big,ATOMS,divfloor
 LIMIT_BITS=4000
 def Dq(c,q):
     "D applied q times to c, D(x)=2x+5:  2^q (c+5) - 5"
@@ -63,7 +63,7 @@ class Loops:
         cnt=[n for _,n in m.L]+[n for _,n in m.R]
         old=self.seen.get(sig)
         if old is None:
-            if len(self.seen)>4000: self.seen.clear()
+            if len(self.seen)>300000: self.seen.clear()
             self.seen[sig]=(cnt,None); return False
         pc,pd=old
         d=[x-y for x,y in zip(cnt,pc)]
@@ -73,7 +73,7 @@ class Loops:
                 ks=[]
                 for c,x in neg:
                     if big(c):
-                        if all(v%(-x)==0 for v in c.a.values()): ks.append(Lin.mk({kk:v//(-x) for kk,v in c.a.items()},(c.c-6)//(-x)))
+                        if (-x)&(-x-1)==0: ks.append(divfloor(c-6,-x))
                         else: ks=[]; break
                     else: ks.append((c-6)//(-x))
                 if ks:
@@ -86,12 +86,11 @@ class Loops:
                     runs=m.L+m.R
                     for r,x in zip(runs,d):
                         if x!=0: r[1]=r[1]+k*x
-                    m.steps=None; self.jumps+=1; self.seen.clear(); return True
+                    m.steps=None; self.jumps+=1; return True
         self.seen[sig]=(cnt,d); return False
 SMALL=10**6
 def par(n):
     if big(n):
-        if any(v%2 for v in n.a.values()): return '?'
         return 'e' if n.c%2==0 else 'o'
     return 'e' if n%2==0 else 'o'
 def shape(m):
@@ -122,11 +121,18 @@ class Meta:
         j,key=hit; v=R[j][1]; k=v-1
         fid=self.fn.setdefault((j,tuple(sh[:j])),len(self.fn)+1)
         args=[str(R[i][1]) for i in range(j) if isinstance(sh[i][1],str)]
+        ren={}
         for i in range(j):
             if isinstance(sh[i][1],str):
-                p=sh[i][1][1]
-                A=atom('part %d of BLOCK%d^[%s](%s)'%(i,fid,k,', '.join(args)))
-                R[i][1]=2*A+(1 if p=='o' else 0) if p!='?' else A
+                n=R[i][1]
+                if big(n):
+                    a={}
+                    for nm,cf in n.a.items():
+                        if nm not in ren: ren[nm]=list(atom('what %s becomes after BLOCK%d^[%s]'%(nm,fid,k)).a)[0]
+                        a[ren[nm]]=cf
+                    R[i][1]=Lin(a,n.c)
+                else:
+                    R[i][1]=2*atom('part %d of BLOCK%d^[%s]'%(i,fid,k))+(n%2)
         R[j][1]=1
         m.R=R[::-1]; m.steps=None
         for kk in [kk for kk in self.h if kk[0]<=j]: del self.h[kk]

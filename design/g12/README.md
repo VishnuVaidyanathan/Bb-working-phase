@@ -115,3 +115,19 @@ and keeps climbing; layers at positions 11 to 27 fire.
 * after the mark, the machine starts writing groups `(10)^5 11 01` one after another: 15, 29, 50 of them and still growing.
   The simulator keeps each group as separate runs, so it slows down and never finishes.
 Next thing to compress: a run of equal groups (a counted repeat of `5 M`), so that this writing phase is one jump.
+
+## Groups compressed (18 Dec 2026)
+* `gruns.py`: a counted repeat of a short sequence of runs, e.g. `(00 10^3 11 10 11)^n`, is ONE tape entry.
+  The head crosses a whole row in one jump when one copy, with a few runs of context behind the head, gives back the
+  same state and the same context (checked in a sandbox; exact).  Test `tgr.py`: 19 tapes, 47,076 rounds, 0 bad.
+* loop jumps may now divide an unwritable number by a small power of two.  ASSUMPTION: every named number is
+  divisible by that power (true for the D and E kinds, which are 5*2^q or 20*2^q with q huge; assumed for the BLOCK kind).
+* the general layer rule now keeps the form (coefficients and constant) of each huge count instead of inventing a parity.
+Real run from the saved point (`ckpt.py` makes it, `go.py` continues; log `runs/after_groups.log`):
+* the writing phase is one jump.  Period: 6 rounds, +5 groups on the left, -16 on one huge count, +6 on a wall.
+* result: the list becomes `5 (_ 4)^n ...` with n = 5*N8 - 18 fresh 4s, and a wall of 3*N8 - 2 in front of the tail,
+  where N8 = half of (D^[2*N5-8](5)+5), N5 = half of (first of E^[8*N1-11](4, 48-digit number)+6),
+  N1 = half of (D^[192-digit number](5)+5).
+* the run then starts working through that row (256 general-layer jumps in 100 s) and is slow again:
+  each fresh 4 used adds one more huge entry to the list, so the shape never repeats.
+Still a model run above layer 3.  No halt seen.

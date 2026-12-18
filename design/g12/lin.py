@@ -1,3 +1,4 @@
+from fractions import Fraction
 # Numbers that may be too big to write: integer + sum of coeff*atom, atoms are named huge positive numbers.
 ATOMS={}   # name -> definition text
 def atom(defn):
@@ -20,7 +21,6 @@ class Lin:
     def __sub__(self,o): return self+(-o)
     def __rsub__(self,o): return (-self)+o
     def __mul__(self,o):
-        assert isinstance(o,int)
         return Lin.mk({k:v*o for k,v in self.a.items()},self.c*o)
     __rmul__=__mul__
     def _pos(self):
@@ -35,6 +35,11 @@ class Lin:
     def __ne__(self,o): return not self==o
     def __hash__(self): return hash((tuple(sorted(self.a.items())),self.c))
     def __repr__(self):
-        s=' + '.join(('%d*'%v if v!=1 else '')+k for k,v in sorted(self.a.items(),key=lambda kv:int(kv[0][1:])))
+        s=' + '.join(('%s*'%v if v!=1 else '')+k for k,v in sorted(self.a.items(),key=lambda kv:int(kv[0][1:])))
         return s+(' + %d'%self.c if self.c>0 else ' - %d'%-self.c if self.c<0 else '')
 def big(x): return isinstance(x,Lin)
+
+def divfloor(x,d):
+    "floor(x/d) for d a small power of two, ASSUMING every atom is divisible by d (atoms are of the kind 5*2^q with q huge)"
+    if not isinstance(x,Lin): return x//d
+    return Lin.mk({k:Fraction(v,d) if Fraction(v,d).denominator!=1 else int(Fraction(v,d)) for k,v in x.a.items()}, x.c//d)
