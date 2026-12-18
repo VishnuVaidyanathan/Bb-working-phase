@@ -153,3 +153,22 @@ So the list rules are:
 Open: the dead mark.  It is natural (a fresh 4 that has been used twice becomes 2, then 1 with a mark) and it is
 where extra fresh 4s come from: one dead mark gives `5 4 4 2*c1+2 ...`, a live and a dead one give `5 4 4 4 ...`.
 What it does to the entries on its right depends on their sizes; the cases seen are in `runs/dead_mark_cases.txt`.
+
+## Check against the finder's write-up (18 Dec 2026)
+Source: Jeff Ketchersid, `BB7/verify_g12/README.md` and `BB7/TRANSFERS.md` in github.com/jeff8765/busy-beaver
+(Rocq proof; read from a copy of that folder).  His work, credited to him; nothing of his is copied into this repo
+beyond the formulas quoted here for comparison.
+Letters (his picture is the mirror image of ours): X = `10`, Y = `00`, Z = `110`, W = ZZ, P = XZ.
+* his first clean tape `P^3 X YY X^2 (Y X^4)^5 YY X^12` = our boot list `5 4 4 4 4 4 2` after its first drain
+  (left pile 12), with a tail of 3 units.
+* his f_0(x) = 2x+6 is our pour D(x) = 2x+5 in his units.
+* his one-pair result `(e-2)` followed by `(n+8)*2^(u+1) - 6`, with n = 12, is `40*2^u - 6`: exactly our
+  E(p, q) = (40*2^q - 6, p-2), found independently on 17 Dec.  Our q is his u, our p is his e.
+* his general layer:  B_1(m) = 20*2^(m+1) - 8,   B_j(m) = B_(j-1)^[m/2](6) - 2.
+  A list with j pairs applies level j.  This is the "layer k as one rule" we were approximating by extrapolation.
+* his "fold" (zero tail, odd h) is our tail firing: an entry computed earlier becomes the new list length.
+* the whole run has 57 folds (481 checked blocks); the terminal list is above 29 iterations of f_omega and one more
+  is inside the first counter, hence f_(omega+1)(30).
+* halt: fixed word at the tail end, last twelve bits `100000110110`, seven moves to the missing rule.
+Correction to our notes above: the tail count does not go down to 0; it goes from 3 to 13 over the run.
+Our small tapes with tails of 0 and 1 units were not natural shapes.
