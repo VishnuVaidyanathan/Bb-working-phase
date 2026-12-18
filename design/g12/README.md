@@ -140,3 +140,16 @@ Still a model run above layer 3.  No halt seen.
   but it never saw three equal shapes.
 Conclusion: this layer cannot be compressed by watching for repeats.  It needs the rule itself:
 how a list with one more layer is built from the list below it (the mark-carry rule, read as a recursion).
+
+## The list model against the exact compressed run (18 Dec 2026)
+`cmp2.py SEED N`: natural hand tapes (5, then pairs (p, q) with p in 2,4,6 and q in 0..3, natural tail), up to 80
+snapshots each, model step compared with the exact run (layers 1-2 and groups only, all exact).
+Seed 4, 260 tapes: 1,836 snapshots.  The model is right on all of them except 34, and all 34 have a 1 in front
+of a mark ("dead mark").  153 runs stop where the tail is touched and 107 where numbers pass the writing limit.
+So the list rules are:
+* pour: c1 -> 2*c1+5, countdown x3 - 1
+* tick(u, v): v-1, or at v = 0: (u-1, mark)
+* clear: marks on p1..pk -> 5, 4^(k-1), 2*c1+4, p1-1, ..., pk-1, then tick the next pair
+Open: the dead mark.  It is natural (a fresh 4 that has been used twice becomes 2, then 1 with a mark) and it is
+where extra fresh 4s come from: one dead mark gives `5 4 4 2*c1+2 ...`, a live and a dead one give `5 4 4 4 ...`.
+What it does to the entries on its right depends on their sizes; the cases seen are in `runs/dead_mark_cases.txt`.
