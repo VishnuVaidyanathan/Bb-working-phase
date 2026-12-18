@@ -131,3 +131,12 @@ Real run from the saved point (`ckpt.py` makes it, `go.py` continues; log `runs/
 * the run then starts working through that row (256 general-layer jumps in 100 s) and is slow again:
   each fresh 4 used adds one more huge entry to the list, so the shape never repeats.
 Still a model run above layer 3.  No halt seen.
+
+## Using the row of fresh 4s (18 Dec 2026)
+`top.py` continues from the saved point and logs each time the row `(_ 4)^n` loses one (log `runs/row_of_fours.log`).
+* first 4 used after 220 s, second after 65 s more, third not within a further 9 minutes.
+* each 4 used leaves the entries in front of the row longer and more mixed (big counts, marks, small 4 and 2),
+  so no shape repeats and no jump fires.  The general layer rule was extended to count down a group row,
+  but it never saw three equal shapes.
+Conclusion: this layer cannot be compressed by watching for repeats.  It needs the rule itself:
+how a list with one more layer is built from the list below it (the mark-carry rule, read as a recursion).

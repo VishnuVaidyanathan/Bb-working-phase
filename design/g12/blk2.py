@@ -97,7 +97,7 @@ def shape(m):
     "tape shape at a drain start: small counts exact, huge counts as B with parity"
     out=[]
     for b,n in m.R[::-1]:
-        if b=='10' and (big(n) or n>SMALL): out.append((b,'B'+par(n)))
+        if (b=='10' or isinstance(b,tuple)) and (big(n) or n>SMALL): out.append((b,'B'+par(n)))
         else: out.append((b,n))
     return out
 class Meta:
@@ -109,16 +109,16 @@ class Meta:
         if len(R)<4 or R[1][0]!='10' or R[1][1]!=5: return False
         sh=shape(m); hit=None
         for j in range(3,len(R)):
-            if R[j][0]!='10': continue
+            if R[j][0]!='10' and not isinstance(R[j][0],tuple): continue
             v=R[j][1]
             key=(j,tuple(sh[:j]),tuple((b,str(n)) for b,n in R[j+1:]))
             old=self.h.get(key)
             streak=0
             if old is not None and old[0]-v==1: streak=old[1]+1
             self.h[key]=(v,streak)
-            if streak>=2 and hit is None and v>=3 and any(isinstance(x[1],str) for x in sh[:j]): hit=(j,key)
+            if streak>=2 and hit is None and v>=5 and any(isinstance(x[1],str) for x in sh[:j]): hit=(j,key)
         if hit is None: return False
-        j,key=hit; v=R[j][1]; k=v-1
+        j,key=hit; v=R[j][1]; keep=3 if isinstance(R[j][0],tuple) else 1; k=v-keep
         fid=self.fn.setdefault((j,tuple(sh[:j])),len(self.fn)+1)
         args=[str(R[i][1]) for i in range(j) if isinstance(sh[i][1],str)]
         ren={}
@@ -133,7 +133,7 @@ class Meta:
                     R[i][1]=Lin(a,n.c)
                 else:
                     R[i][1]=2*atom('part %d of BLOCK%d^[%s]'%(i,fid,k))+(n%2)
-        R[j][1]=1
+        R[j][1]=keep
         m.R=R[::-1]; m.steps=None
         for kk in [kk for kk in self.h if kk[0]<=j]: del self.h[kk]
         self.jumps.append((fid,j,str(k)))
