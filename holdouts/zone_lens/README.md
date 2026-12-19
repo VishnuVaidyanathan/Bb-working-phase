@@ -80,13 +80,51 @@ in all 28 ways, 25 of the tables are still in the same engine after 100 million
 steps. It keeps the engine; it does not make it bigger (0LE is smaller).
 This scan broke the handover rule and is kept only as this one observation.
 
+## Step 4 (19 Dec 2026, night): the whole June list through the lens
+
+List: `undecided_06.06.2026_16,949,557.txt.gz` from the public BB(7) holdout
+archive (the bbchallenge community's list; link in Jeff Ketchersid's notebook).
+Size 102,045,721 bytes, SHA-256 a203403e...6eed78b0, both as his notebook states.
+The list itself is not in this repository.
+
+| stage | machines | steps each | kept |
+|---|---|---|---|
+| 1. a digit in each of the four zones | 16,949,557 (all) | 64,000 | 198,326 |
+| 2. profile 7/4/1/1/1 | 198,326 | 4,000,000 | 2,424 |
+| 3. profile 7/4/1/1/1 again | 2,424 | 16,000,000 | 1,932 |
+
+No machine halted in any stage. About 2 hours on 2 cores in all.
+Stage 1 keeps all 5 family members that were known beforehand; it was tuned on
+them, so it is a screen for machines shaped like the champion, not for every
+kind of big machine (it keeps only 2 of the 29 wiki top halters).
+
+Result 1. A finer fingerprint (the size of each filler and river digit, as a
+share of the steps and of their square root) picks out the champion's family
+exactly: 44 machines in the whole list are the champion's graph with no wire or
+one wire changed (`family_44.tsv`; checked by trying every renaming and the
+mirror). Every other machine among the nearest 150 is 7 or more wires away.
+So nowhere in the 16.9 million is there a different table running this engine.
+28 of the 44 are in the pool Jeff screened; 16 are not. Whether he has looked
+at those 16 since, we do not know. Their fate is not known to us.
+
+Result 2. The other 1,888 machines with the same coarse profile fall into
+about 290 groups by the finer fingerprint (`profile_7_4_1_1_1_at_16M.tsv`).
+Almost none are in Jeff's pool. The first one opened by hand,
+`1RB0RG_1LC1RE_1LA1LD_1LC1LC_1RE0RF_1LG1RF_---0LC`, is a solid block of ones
+with one hole moving through it: not a nested list, not deep by the look of it.
+So the same counts do not mean the same kind of machine.
+
+What step 4 says about the lens: counts recognise an engine very sharply once
+we know it. Counts alone do not tell a deep machine from a shallow one. The
+depth is in the order of the digits (the words), not in how many there are.
+
 ## Not done
 
-* The full June list has not been screened with this lens (16.9 million tables;
-  about 85 core-hours at 4 million steps each).
+* The 290 groups have not been read one by one. Only one was opened.
+* The lens has not yet used words (digits in order). That is the next thing to try.
 * No new machine has been found.
 
 ## Tools
 
-`zones.c` (counts), `zone_read.py` (zones and profile).
+`zones.c` (counts), `zone_read.py` (zones and profile), `stage1.c` and `run_chunk.sh` (first stage over the whole list).
 `gcc -O3 -o zones zones.c ; ./zones LIST 16000000 > out.tsv ; python3 zone_read.py out.tsv`
