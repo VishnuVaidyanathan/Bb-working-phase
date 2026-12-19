@@ -66,3 +66,10 @@ Nothing from that scan is kept as a lead.
 Closed. The only tables that share this grammar are the champion's own seven
 starts (done, by Jeff) and its one-wire neighbours (not a way forward).
 A bigger machine has to come from a transcript designed by hand, not from here.
+
+## Step 3 (19 Dec 2026)
+
+New question, given by Vishnu: can we design, through the transcript, a 7-state
+machine bigger than all the known BB(7) machines?
+First work on it is in `holdouts/zone_lens/README.md`: where the champion really
+came from, what one more level costs in wires, and the digit-count fingerprint.
