@@ -32,10 +32,37 @@ What it says:
 * So the tapes with tail j = 0 and j = 1 in the g12 notes, set aside there as
   "not natural shapes", are natural for these two machines.
 
-What it does not say: whether B or C halts, and how big. Not known.
-Guess (only a guess): a shorter tail means a smaller run, not a bigger one.
-The tail grows from 3 to 13 units in the champion's run, per Jeff's write-up.
+## Step 2 (19 Dec 2026) — Jeff Ketchersid had already proved all of this
 
-Next step: read Jeff's fold rule (his TRANSFERS.md) and work out the fate of
-the list `5 4 4 4 4 4 2` with a tail of 1 and of 2 units.
-Also unknown: whether Jeff or the Discord already looked at these two.
+Source: `BB7/verify_g12/README.md` in github.com/jeff8765/busy-beaver, theorem
+`seven_starts` (Rocq). His work; only the result is quoted here. His picture is
+the mirror of ours and his state names differ. His `P^p` on the left is our tail.
+
+| our start | his start | his result (proved) |
+|---|---|---|
+| A, F | E, B | halt, same time and score (the champion) |
+| G | C | halts one step earlier, same score |
+| C (tail 2 units) | F (p = 2) | halts with three ones fewer. One P fewer = three ones fewer |
+| B (tail 1 unit) | G | runs for ever |
+| D, E | A, D | halt at once |
+
+The step gaps agree: ours 1,777 / 1,776 / 1,670, his 2,019 / 2,018 / 1,912.
+
+So step 1 found nothing new. It was a rediscovery, and the answer for the
+champion's own table is: no other start gives a bigger machine.
+Correction to step 1: "the fate of B and C is not known" was wrong. It was known.
+
+## A failure, recorded (19 Dec 2026)
+
+After step 2 I changed one wire of Jeff's table (A1, the wire his counter rules
+never use) in all 28 ways and ran each from a blank tape. That breaks the rule
+in HANDOVER.md: do not edit Jeff's table; changing one wire never gives a bigger
+machine. Vishnu stopped it. Jeff's own follow-up search around this machine
+found only his `0LE` family, which is far smaller (f_(omega+1)(7) against 30).
+Nothing from that scan is kept as a lead.
+
+## Where the question stands
+
+Closed. The only tables that share this grammar are the champion's own seven
+starts (done, by Jeff) and its one-wire neighbours (not a way forward).
+A bigger machine has to come from a transcript designed by hand, not from here.
