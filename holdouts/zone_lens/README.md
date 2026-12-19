@@ -118,13 +118,59 @@ What step 4 says about the lens: counts recognise an engine very sharply once
 we know it. Counts alone do not tell a deep machine from a shallow one. The
 depth is in the order of the digits (the words), not in how many there are.
 
+## Step 5 (19 Dec 2026, late night): the word lens, first try
+
+Counts could not tell deep from shallow, so this step reads digits in order.
+Take the rarest digit that still fires (the corner) and one river digit. Each
+time the rare digit fires, write down how many times the river digit fired
+since the last time. That row of gaps shows what the rare event is counting.
+Tools: `gaps.c` (one machine), `gapsb.c` (many; it also counts resets: a gap of
+4 or more followed by one less than two thirds of it).
+
+The December champion, rare digit `b`, river digit `0`:
+
+    8 18 38 78 158 318 | 8 18 38 78 | 8 18 38 78 158 318 638 1278 ...
+
+Each number is twice the last plus 2. Then the row starts again from 8, and the
+runs are not the same length. So one digit shows three things at once: a count,
+its doubling, and something above that decides how long the doubling goes on.
+(In 400 million steps the rare digit fires only 166 times.)
+
+All 1,932 look-alikes of step 4, 50 million steps each (`gap_rows_50M.tsv`):
+
+| what the row shows | machines |
+|---|---|
+| no reset: one counter that grows | 1,209 |
+| one reset | 160 |
+| two or more resets | 563 |
+
+Of the 563, 24 are the champion's family. The other 539 fall into 107 groups,
+and only 36 of the 539 are in the pool Jeff screened.
+
+What was seen in them (observed, each by one example only):
+* Most rows without resets are plain doubling, like `1 4 11 25 53 109 221 445`.
+  That is one counter, not a nested machine.
+* Some rows with resets are very regular, like
+  `4 47 | 8 4 95 | 16 8 4 191 | 32 16 8 4 383`. Regular resets are a counter
+  with a clock, not depth.
+* One row turns up in machines from several groups whose tables are quite
+  different (for example June lines 3,602,231, 3,323,884, 3,647,427 and
+  11,832,151): `5 14 169 382 | 9 275 572 | 15 32 381 858 | 21 48 143 429`.
+  Same row, different wiring: these are cousins in the transcript, in Vishnu's
+  sense. Inside a run the numbers triple; the runs are uneven. Whether this
+  engine is deep, runs for ever, or is the wandering kind, is not known.
+
+What step 5 says: resets alone are not depth either. What marks the champion is
+that the length of each run changes and is itself set by something slower.
+Measuring that (runs of runs) is the next thing to try.
+
 ## Not done
 
-* The 290 groups have not been read one by one. Only one was opened.
-* The lens has not yet used words (digits in order). That is the next thing to try.
+* The 107 groups with resets have not been read one by one.
+* Runs of runs are not measured yet.
 * No new machine has been found.
 
 ## Tools
 
-`zones.c` (counts), `zone_read.py` (zones and profile), `stage1.c` and `run_chunk.sh` (first stage over the whole list).
+`zones.c` (counts), `zone_read.py` (zones and profile), `stage1.c` and `run_chunk.sh` (first stage over the whole list), `gaps.c` and `gapsb.c` (gap rows).
 `gcc -O3 -o zones zones.c ; ./zones LIST 16000000 > out.tsv ; python3 zone_read.py out.tsv`
