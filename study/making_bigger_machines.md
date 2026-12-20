@@ -57,6 +57,8 @@ often turned up a halt.
 
 ## 5. What this means for our question (our thinking)
 
+(Part a is corrected in the "Second reading" section at the end.)
+
 **a. Sharing is the only way up in 7 states.** His lab had concluded that rung 4
 needs the 7-state engine plus a separate counter, so it looked blocked at 8
 states. The December champion reached rung 4 in 7 states with no spare wire. It
@@ -115,3 +117,56 @@ not collapse that way. Vishnu's rule holds for it.
 Seen on the way: this design's digits sort into 2 fillers (B1, D1), 7 river
 digits near 1,500 (A0, B0, C0, C1, D0, F0, I0) and 7 rare ones. Seven in the
 river is what Vishnu's recipe of 19 Nov asks for.
+
+## Second reading, 20 Dec 2026: Vishnu's own design notes (`design/README.md`)
+
+Read from top to bottom, which I should have done before proposing anything.
+Status of this section: thought, not tested.
+
+**What is already built there (his results, his words for them):**
+a row of stores that works at every depth with one wire; the gate as a leftover
+seen by a river wire; "the cut's divisor must not divide the growth"; the start
+state as a free entry point; stores of 3 because a cut into 2 has only two
+endings; the power halt; towers over towers with a halt in 10 states, then in
+9 states from a blank tape with no boot state; and the count showing that this
+engine does not fit 8 states.
+
+**The same thing in the ladder of part 1:**
+
+| his notes | the ladder |
+|---|---|
+| a row of stores, one level per store | rung 2, the list |
+| the block at the end of a row becomes the next row | rung 3, the list rebuilt from its own number |
+| the class of the row end (block mod 12) decides halt or next row | the lottery |
+| the two-step map: one long row survives, the next halts | the lottery with 2 rounds |
+| round K one more than a multiple of the store size: the leftover goes up by 1 each row | a real countdown, but at most (store size - 1) rows long |
+
+So he reached rung 3 by design, and met the lottery by himself. Jeff's lab
+states the same wall as a law: on rung 3 the number of rounds is a fixed small
+number set by remainders.
+
+**A correction to part 5a.** I wrote that the December champion reached rung 4
+with no spare wire. I cannot support that. Its size, f_(omega+1)(30), is by
+Jeff's own description about 30 rounds of f_omega: 57 folds, each case checked
+one by one in his proof. That reads as rung 3 with a long lottery, not as a
+countdown. Whether anything in it truly counts down, I do not know. The 10-state
+machine n1 in his notes is the true rung 4 (a parked counter of about 12B rounds).
+
+**What this changes for the design question.**
+At 7 states the known champions are all rung 3. They differ in how many rounds
+the lottery lasts before the halting class comes up: Kropitz about 3, Hokanson
+about 4, the December champion about 30, our 9-state design 1.
+So "a bigger 7-state machine" most likely means: the same rung, a longer path
+to the halting class. Not a new rung.
+
+Our clock (round K = 1 more than a multiple of m) buys rows one at a time, and
+each extra row needs a bigger store, so more states. That is a path whose length
+is paid for in wires. The champions get a long path from a fixed small table.
+What their path is made of, in our terms (which number, taken mod what, mapped
+to what), is not something we have read yet for any of them.
+
+**The step this points to** (not done): for each of a few machines, ours and
+theirs, write the class map in our own language: the class at a row end, and
+the class of the row that follows. Then compare the path lengths and ask what
+kind of map gives a long path from few wires. This is the "what it costs to
+halt" arithmetic of the 23 Nov note, done across machines instead of on one.
