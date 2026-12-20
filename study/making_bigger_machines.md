@@ -290,3 +290,49 @@ uniform (its first list reads 5 4 4 4 4 4 2, and later ones differ). There the
 news from one round to the next is a small list, not one ending.
 So the line to follow is not "more dials". It is: **a rebuild that does not
 make a uniform row.**
+
+## The class map, fourth step (20 Dec 2026): a tail that piles up. Tested; it does not help.
+
+The one change tested, in arithmetic only: at the end of a row the old last
+stores stay, and the new last store is put in front of them.
+Tools: `calc/tailpile.py` (follows the chain) and `calc/tailtable.py` (the
+leftover for every tail). Both use `calc/stackcalc.py` and `calc/remainder.py`.
+A tower-long row is stood in for by rows of 4 and 5 stores; the leftover is used
+only when the two agree. Status: tested by our arithmetic, for the families listed.
+
+| family | longest chain that halts, plain tail | same, piled tail |
+|---|---|---|
+| round +4, stores of 3 | 2 long rows | 2 long rows |
+| round +7, stores of 3 | 2 | 2 |
+| round +2, stores of 3 | 1 | 1 |
+| stores of 2, rounds +1 to +7 | 1 | 1 |
+| round +5, stores of 3 | no answer: rows of 4 and 5 stores do not agree yet | |
+
+Where piling changes anything, it makes things worse: with round +4, first last
+store 1 and halting leftover 0, the plain chain is 1, 2, 0 (halt), and the piled
+chain is 1, 2, 1, 2, ... for 12 rounds with no halt.
+
+**The reason, read off the table for round +4, stores of 3** (all 31 tails of
+up to 4 entries):
+
+    leftover at the end of a long row  =  1 + (sum of the last stores)   mod 3
+
+The end of the row does read the whole tail, but only through its sum mod 3.
+So however the tail is shaped, there are still three classes, and the ceiling
+stays at 2 rounds. With simple piling the sum goes 1, 0, 1, 0, ... and never
+reaches the halting value. This line is closed, and for a reason.
+
+**What it says about the design (thought).** At the end of a row this engine
+asks one question, the cut, and that question has m answers. Everything else
+about the row is invisible to it. A long chain needs the end of a round to ask
+several questions whose answers do not reduce to one number mod m.
+
+**A fault found in our own tool on the way.** `python3 calc/stackcalc.py --test`
+did not finish in 9 minutes here. In the part that ran (round +1 only) it
+printed 35 wrong remainders, all for three cases: round +1, stores of 4 or 5,
+first block 5 or 6, stores `[2,2,2,2]`. There the true end block is small (15)
+and the formula gives 16: the formula does not cover a block too small to pay.
+The self-test did not reach rounds +2 to +7 in that time, so I cannot say it
+passes there. The families used above (rounds +3, +4, +7) start with blocks big
+enough to pay, and the +4 results agree with the 923 saved maps; still, every
+"tested by our arithmetic" in this note leans on this tool.
