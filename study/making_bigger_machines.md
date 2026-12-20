@@ -71,10 +71,8 @@ one round whose leftovers are the counter.
   his lab, at 8 states and above. In 7 states there is no spare state to point
   it at, so for our question the rule still holds in practice.
 * "A loose design cannot be compressed later." C04 to M8 is a case where it
-  could: one state was only a pass-through. We have loose designs that work:
-  the 9-state tower of towers that halts (`design/squeeze/`) and the 8-state
-  nested counters (`design/counter/`). Looking in them for a state that only
-  passes through is cheap and has not been done.
+  could: one state was only a pass-through. See the correction below for our
+  own 9-state design.
 
 **c. I repeated their mistake in steps 4 to 6.** I kept the machines whose rows
 look like the known champion and set aside the 437 that keep resetting, and the
@@ -90,7 +88,30 @@ census of laws over the dismissed piles is something nobody seems to have.
 
 ## Next steps this suggests (none done yet)
 
-1. Pass-through check on our own 8 and 9-state hand designs.
-2. Read the dismissed piles by their law, starting with the uneven tripling row.
-3. For any design by hand: write the round first, and ask what it leaves behind
+1. Read the dismissed piles by their law, starting with the uneven tripling row.
+2. For any design by hand: write the round first, and ask what it leaves behind
    that a rarer corner could count.
+
+## Correction, 20 Dec 2026: the squeeze check had already been done
+
+I wrote above that looking for a pass-through state in our 9-state design
+"has not been done". That was wrong. `design/README.md` (20 to 22 Nov) already
+has it: state I merged into a cutter state (192 tables, none makes towers over
+towers), and the reasons, read from traces. I had not read that part.
+
+What I added, on the clearest 9-state engine
+`1LI1RG_1RC1RB_0LF0LD_1LC1LD_0RD0RB_0RA1LF_---1RH_0RE1RE_1RB---`, 3,000,000 steps
+from a blank tape (observed):
+* State I is entered only from A0 (1,501 times) and always reads 0. I1 and G0
+  are never used. So I is a pass-through, as the notes say.
+* But A0 then I0 together write TWO cells (home, and the cell to its left)
+  before B takes over. One wire writes one cell. In the C04 to M8 collapse the
+  three steps through the pass-through state wrote one cell only.
+
+So a simple rule comes out of it: **a pass-through state can be removed only if
+the steps through it change one cell.** Ours changes two, so this design does
+not collapse that way. Vishnu's rule holds for it.
+
+Seen on the way: this design's digits sort into 2 fillers (B1, D1), 7 river
+digits near 1,500 (A0, B0, C0, C1, D0, F0, I0) and 7 rare ones. Seven in the
+river is what Vishnu's recipe of 19 Nov asks for.
