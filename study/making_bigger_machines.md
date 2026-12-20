@@ -170,3 +170,46 @@ theirs, write the class map in our own language: the class at a row end, and
 the class of the row that follows. Then compare the path lengths and ask what
 kind of map gives a long path from few wires. This is the "what it costs to
 halt" arithmetic of the 23 Nov note, done across machines instead of on one.
+
+## The class map, first step (20 Dec 2026): a ceiling on the number of rounds
+
+Status: argued on paper, with two checks against data. Not proved.
+
+**The argument.** Suppose that, once rows are long, the class of a row's end
+depends only on the class of the row before it. Then the classes form a walk on
+a finite set. The machine halts when the walk steps on the halting class. A walk
+that comes back to a class it has seen goes round for ever. So before halting,
+every class is visited at most once:
+
+    rounds  <=  (number of classes the halt test can tell apart) - 1
+
+**Check 1, our own engine.** `design/README.md`, 21 Nov, engine A: three classes
+(end block mod 3), map 0 -> 2 -> 1, and 1 halts. That is 2 rounds, the most a
+three-class map can give. So engine A is already as long as its own arithmetic
+allows. A cleverer table would not help it. Only more classes would.
+
+**Check 2, the December champion.** Jeff Ketchersid's route data for its 57
+folds (`GRouteData.v` in his proof; 481 passes, 240 of them with a recurrence)
+carries numbers 1, 2, 3, 4, 5, 6, 8, 10, 16, 20 and 40 in the place where a
+modulus would stand. Their least common multiple is 240. I have not worked
+through what each field means, so "modulus" is my reading. If it is right,
+that machine's lottery walks in a space of a few hundred classes, and 57
+rounds fit under the ceiling.
+
+**What it says about making a better machine.**
+* On this rung, the number of rounds is bought with classes, not with states
+  directly. The question for a design is: how many classes can the halt tell
+  apart, per wire?
+* One leftover, taken mod the store size m, gives m classes and costs about m
+  states (the cut is a loop of m). Classes grow like the wires: slow.
+* Two leftovers that both matter, mod 3 and mod 4 say, give 12 classes for the
+  price of two small loops. Classes multiply while wires add. The champion's
+  numbers (16, 3, 5) look like that: several small moduli at once.
+* So the design target, in our own words: a row end whose fate depends on two
+  or three small leftovers together, each seen by a wire the engine already
+  has, with a map between classes that does not close into a short ring.
+* A true countdown is the far end of the same line: a class space with no
+  ceiling.
+
+**Not done.** The class maps of Kropitz's and Hokanson's machines; a real
+reading of the champion's route data; any table.
