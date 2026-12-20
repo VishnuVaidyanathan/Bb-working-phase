@@ -246,3 +246,47 @@ and is not a multiple of the second number.
 
 **Not done:** trying such a round by arithmetic (`design/stackgen.py` has the
 open numbers K, m and the halting leftover) before any table is looked for.
+
+## The class map, third step (20 Dec 2026): can the 7-state stack get a second dial? No.
+
+Question: in our 7-state stack (round +3, stores of 2), is there a second
+leftover that moves from row to row, without new wires?
+Tool: `calc/dials.py`, which uses the exact remainders of `calc/stackcalc.py`
+and `calc/remainder.py`. Row = block 2, n stores, and a last store.
+Status: tested by our arithmetic, for the row lengths and moduli listed.
+
+| family | rows tried | moduli tried | result |
+|---|---|---|---|
+| round +3, stores of 2, last store 4 or 3 | 1 to 12 stores | 2, 4, 8, 16, 3, 9, 5, 7 | every leftover is the same from 2 stores on |
+| round +4, stores of 3, last store 1, 2 or 3 | 1 to 9 stores | 3, 4, 12, 9, 5, 7 | every leftover is the same from 4 stores on |
+
+In the second family the end of the row is 3, 7 or 11 (mod 12) for a last store
+of 1, 2 or 3. Those are exactly the three end classes in the 923 saved maps.
+
+**The law this shows (for these two families):** the block at the end of a long
+row leaves the same remainder however long the row is. The length of the row
+carries no news. Only the last store changes the end. So one row can tell the
+next row only which ending the cut took.
+
+    rounds  <=  (number of endings of the cut) - 1
+
+Stores of 2: two endings, one is the halt, nothing is carried over. Every row is
+treated alike. That is the conclusion of 20 Nov night, now with its reason.
+Stores of 3: three endings, 2 rounds. Each further round costs one more ending,
+so one more state. At that price 30 rounds would need some 30 states.
+
+**Correction to the second step and to what I told Vishnu.** I said a round
+that is not a multiple of 4 would free a second dial and raise the ceiling to
+11. That was wrong. The mod 4 leftover is not frozen by the round. It is
+settled like every other leftover, and would be settled at some other value
+with another round. The number of classes is the number of endings, not the
+product of moduli.
+
+**What it says about the champions (thought, not tested).** They cannot be
+working this way, or they would need a state per round. After our cut, the new
+row is uniform: every store the same size, plus one last store. The cut wipes
+out everything except its ending. The December champion's rebuilt list is not
+uniform (its first list reads 5 4 4 4 4 4 2, and later ones differ). There the
+news from one round to the next is a small list, not one ending.
+So the line to follow is not "more dials". It is: **a rebuild that does not
+make a uniform row.**
