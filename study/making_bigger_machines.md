@@ -213,3 +213,36 @@ rounds fit under the ceiling.
 
 **Not done.** The class maps of Kropitz's and Hokanson's machines; a real
 reading of the champion's route data; any table.
+
+## The class map, second step (20 Dec 2026): the ceiling on our own 923 tables
+
+Data: `design/squeeze/round4_store3_9_states_3888_alive_test.txt` (made on
+22 Nov by `calc/learn2.py --life`): the nine-state family with round +4, stores
+of 3 and three cut endings. 923 of the 3,888 tables have a class map
+(class = end block mod 12). Nothing new was run; the saved maps were read.
+Status: read off our own saved data. The maps themselves were "tested by our
+arithmetic only" when they were made.
+
+| what was asked | answer |
+|---|---|
+| longest chain of long rows before a halt, over all 923 | 2 rows (152 tables); 1 row (491); never halts (280) |
+| any table with 3 or more | none |
+| maps that depend only on the class mod 3 | 923 of 923 |
+| class of a long row's end, mod 4 | always 3 (all 5,904 entries: the ends are 3, 7 or 11) |
+
+So the twelve classes are really three. The part of the class that would come
+from mod 4 never moves: every long row ends 3 mod 4. With three live classes
+the ceiling is 2 rounds, 152 tables reach it, and none passes it.
+The ceiling of the first step holds on every table of this family.
+
+**Why the mod 4 part is frozen (likely reason, not proved):** the round adds 4.
+It is the rule of layout 2 again, "the divisor must not divide the growth",
+now for the second leftover: 4 divides the round, so that leftover is dead.
+
+**What this gives the design, in one line:** this family cannot be made longer
+by any choice of wires. A longer chain needs a second leftover that moves:
+a round that is 1 more than a multiple of 3 (so the first clock still ticks)
+and is not a multiple of the second number.
+
+**Not done:** trying such a round by arithmetic (`design/stackgen.py` has the
+open numbers K, m and the halting leftover) before any table is looked for.
